@@ -1,14 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>Приглашение на свадьбу 2026</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Cinzel:wght@400&display=swap" rel="stylesheet">
 
     <style>
-        /* Обнуление */
         * {
             margin: 0;
             padding: 0;
@@ -18,11 +18,11 @@
         body, html {
             height: 100%;
             width: 100%;
-            background-color: #fdfbf7;
+            background-color: #ffffff;
             scroll-behavior: smooth;
         }
 
-        /* ----- АНИМАЦИЯ ПОЯВЛЕНИЯ ТЕКСТА ----- */
+        /* Анимация появления */
         .fade-up {
             opacity: 0;
             transform: translateY(20px);
@@ -34,7 +34,7 @@
             transform: translateY(0);
         }
 
-        /* ----- ПЕРВАЯ СЕКЦИЯ (ГЕРОЙ) ----- */
+        /* ----- ГЕРОЙ ----- */
         .main-container {
             position: relative;
             height: 100vh;
@@ -79,7 +79,7 @@
         .name {
             display: block;
             font-family: 'Cinzel', serif;
-            font-size: clamp(2.5rem, 10vw, 4.5rem);
+            font-size: clamp(2.2rem, 10vw, 4.5rem);
             letter-spacing: 0.15em;
             font-weight: 400;
             line-height: 1.2;
@@ -90,7 +90,7 @@
             display: block;
             font-family: 'Cormorant Garamond', serif;
             font-style: italic;
-            font-size: 1.5rem;
+            font-size: clamp(1.2rem, 5vw, 1.5rem);
             margin: 10px 0;
             color: #444;
         }
@@ -110,7 +110,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 20px;
+            gap: 15px;
+            flex-wrap: wrap;
         }
 
         .separator {
@@ -118,9 +119,9 @@
             font-weight: 300;
         }
 
-        /* ----- ВТОРАЯ СЕКЦИЯ (ПРИГЛАШЕНИЕ И ТАЙМЕР) ----- */
+        /* ----- ПРИГЛАШЕНИЕ И ТАЙМЕР (салатовый) ----- */
         .invitation-details {
-            background-color: #fdfbf7; /* светло-бежевый */
+            background-color: #eaf2e3;
             padding: 80px 20px;
             font-family: 'Cormorant Garamond', serif;
             color: #2f4f4f;
@@ -137,27 +138,29 @@
 
         .section-title {
             font-family: 'Cinzel', serif;
-            font-size: 2.5rem;
+            font-size: clamp(2rem, 8vw, 2.5rem);
             margin-bottom: 20px;
             letter-spacing: 3px;
+            text-align: center;
         }
 
         .invitation-text {
-            font-size: 1.3rem;
+            font-size: clamp(1.1rem, 4vw, 1.3rem);
             line-height: 1.6;
             margin-bottom: 50px;
+            text-align: center;
         }
 
         .details-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 40px;
             align-items: start;
         }
 
         .calendar-card {
             background: white;
-            padding: 30px;
+            padding: 30px 20px;
             border-radius: 5px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.05);
         }
@@ -167,13 +170,16 @@
             margin-bottom: 20px;
             text-transform: uppercase;
             letter-spacing: 2px;
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            text-align: center;
         }
 
         .calendar-grid {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
-            gap: 10px;
-            font-size: 0.9rem;
+            gap: 8px;
+            font-size: clamp(0.8rem, 3vw, 0.9rem);
+            text-align: center;
         }
 
         .calendar-grid div {
@@ -183,10 +189,22 @@
         .weekend { color: #a5c096; }
 
         .selected-day {
-            background-color: #a5c096;
-            color: white;
+            background-color: #eaf2e3;
+            color: #2f4f4f;
             border-radius: 50%;
             font-weight: bold;
+            position: relative;
+        }
+
+        /* Сердечко вместо числа */
+        .selected-day::after {
+            content: "❤️";
+            font-size: 1.2em;
+            line-height: 1;
+        }
+
+        .selected-day span {
+            display: none; /* скрываем число 19 */
         }
 
         .timer-card {
@@ -194,27 +212,30 @@
             flex-direction: column;
             justify-content: center;
             height: 100%;
+            text-align: center;
         }
 
         .timer-title {
-            font-size: 1.5rem;
+            font-size: clamp(1.3rem, 5vw, 1.5rem);
             margin-bottom: 25px;
         }
 
         .countdown {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 15px;
+            flex-wrap: wrap;
         }
 
         .time-item {
             display: flex;
             flex-direction: column;
             align-items: center;
+            min-width: 70px;
         }
 
         .time-item span {
-            font-size: 2.5rem;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
             font-family: 'Cinzel', serif;
             display: block;
         }
@@ -226,11 +247,12 @@
             margin-top: 5px;
         }
 
-        /* ----- ТРЕТЬЯ СЕКЦИЯ (ПЛАН ДНЯ) ----- */
+        /* ----- ПЛАН ДНЯ (белый) ----- */
         .timing-section {
             padding: 100px 20px;
-            background-color: #99ff99; /* салатовый */
+            background-color: #ffffff;
             overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
         }
 
         .timing-container {
@@ -242,7 +264,7 @@
         .timing-title {
             font-family: 'Cinzel', serif;
             text-align: center;
-            font-size: 2.5rem;
+            font-size: clamp(2rem, 8vw, 2.5rem);
             margin-bottom: 60px;
             letter-spacing: 4px;
             color: #2f4f4f;
@@ -303,14 +325,14 @@
 
         .event-time {
             font-family: 'Cinzel', serif;
-            font-size: 1.8rem;
+            font-size: clamp(1.4rem, 5vw, 1.8rem);
             line-height: 1;
             color: #1a1a1a;
         }
 
         .event-text {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.1rem;
+            font-size: clamp(1rem, 3.5vw, 1.1rem);
             margin-top: 5px;
             color: #2f4f4f;
         }
@@ -323,9 +345,9 @@
             margin-top: 10px;
         }
 
-        /* ----- ЧЕТВЁРТАЯ СЕКЦИЯ (МЕСТО ПРОВЕДЕНИЯ) ----- */
+        /* ----- МЕСТО ПРОВЕДЕНИЯ (салатовый) ----- */
         .location-section {
-            background-color: #fdfbf7; /* светло-бежевый */
+            background-color: #eaf2e3;
             padding: 100px 20px;
             font-family: 'Cormorant Garamond', serif;
             color: #2f4f4f;
@@ -334,7 +356,7 @@
         .location-title {
             font-family: 'Cinzel', serif;
             text-align: center;
-            font-size: 2.5rem;
+            font-size: clamp(2rem, 8vw, 2.5rem);
             margin-bottom: 60px;
             letter-spacing: 4px;
         }
@@ -364,10 +386,10 @@
 
         .image-frame {
             position: absolute;
-            top: 20px;
-            left: 20px;
-            right: -20px;
-            bottom: -20px;
+            top: 15px;
+            left: 15px;
+            right: -15px;
+            bottom: -15px;
             border: 1px solid #2f4f4f;
             z-index: 1;
         }
@@ -379,13 +401,13 @@
 
         .venue-name {
             font-family: 'Cinzel', serif;
-            font-size: 1.8rem;
+            font-size: clamp(1.5rem, 5vw, 1.8rem);
             margin-bottom: 15px;
             font-weight: 400;
         }
 
         .address-text {
-            font-size: 1.3rem;
+            font-size: clamp(1.1rem, 4vw, 1.3rem);
             line-height: 1.5;
             margin-bottom: 35px;
         }
@@ -406,27 +428,28 @@
 
         .map-button:hover {
             background-color: #2f4f4f;
-            color: #fdfbf7;
+            color: #eaf2e3;
         }
 
-        /* ----- ПЯТАЯ СЕКЦИЯ (ДРЕСС-КОД) ----- */
+        /* ----- ДРЕСС-КОД (белый) ----- */
         .dresscode-section {
-            background-color: #99ff99; /* салатовый */
+            background-color: #ffffff;
             padding: 100px 20px;
             text-align: center;
             font-family: 'Cormorant Garamond', serif;
             color: #2f4f4f;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
         }
 
         .dresscode-title {
             font-family: 'Cinzel', serif;
-            font-size: 2.5rem;
+            font-size: clamp(2rem, 8vw, 2.5rem);
             margin-bottom: 30px;
             letter-spacing: 4px;
         }
 
         .dresscode-description {
-            font-size: 1.3rem;
+            font-size: clamp(1.1rem, 4vw, 1.3rem);
             max-width: 600px;
             margin: 0 auto 40px;
             line-height: 1.6;
@@ -435,13 +458,14 @@
         .color-palette {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 15px;
             margin-bottom: 50px;
+            flex-wrap: wrap;
         }
 
         .color-item {
-            width: 60px;
-            height: 60px;
+            width: 55px;
+            height: 55px;
             border-radius: 50%;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
             transition: transform 0.3s ease;
@@ -460,9 +484,9 @@
             margin-top: 20px;
         }
 
-        /* ----- ШЕСТАЯ СЕКЦИЯ (RSVP АНКЕТА) ----- */
+        /* ----- RSVP АНКЕТА (салатовый) ----- */
         .rsvp-section {
-            background-color: #fdfbf7; /* светло-бежевый */
+            background-color: #eaf2e3;
             padding: 100px 20px;
             font-family: 'Cormorant Garamond', serif;
             color: #2f4f4f;
@@ -471,13 +495,13 @@
 
         .rsvp-title {
             font-family: 'Cinzel', serif;
-            font-size: 2.5rem;
+            font-size: clamp(2rem, 8vw, 2.5rem);
             margin-bottom: 10px;
             letter-spacing: 4px;
         }
 
         .rsvp-subtitle {
-            font-size: 1.2rem;
+            font-size: clamp(1rem, 4vw, 1.2rem);
             margin-bottom: 50px;
             font-style: italic;
             color: #556b2f;
@@ -487,8 +511,8 @@
             max-width: 500px;
             margin: 0 auto;
             text-align: left;
-            background: rgba(255, 255, 255, 0.6);
-            padding: 40px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 40px 30px;
             border-radius: 15px;
         }
 
@@ -519,7 +543,7 @@
         .radio-group, .checkbox-group {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
 
         .radio-label, .checkbox-label {
@@ -562,12 +586,11 @@
             display: none;
         }
 
-        /* ----- АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ ----- */
+        /* Адаптивность */
         @media (max-width: 768px) {
-            .section-title, .timing-title, .location-title, .dresscode-title, .rsvp-title {
-                font-size: 2rem;
+            .invitation-text {
+                text-align: center;
             }
-
             .location-content {
                 gap: 30px;
                 text-align: center;
@@ -579,36 +602,59 @@
                 max-width: 280px;
             }
             .image-frame {
-                right: -15px;
-                bottom: -15px;
+                top: 10px;
+                left: 10px;
+                right: -10px;
+                bottom: -10px;
+            }
+            .timeline-wrapper {
+                height: 650px;
             }
         }
 
         @media (max-width: 600px) {
-            .invitation-details { padding: 40px 15px; }
-            .time-item span { font-size: 1.8rem; }
-            .timeline-wrapper { height: 650px; }
-            .event-item { width: 120px; }
-            .event-time { font-size: 1.4rem; }
-            .event-text { font-size: 1rem; }
+            .invitation-details {
+                padding: 40px 15px;
+            }
+            .countdown {
+                gap: 10px;
+            }
+            .time-item {
+                min-width: 60px;
+            }
+            .timeline-wrapper {
+                height: 600px;
+            }
+            .event-item {
+                width: 120px;
+            }
         }
 
         @media (max-width: 480px) {
-            .date-row { gap: 10px; }
-            .divider { margin: 25px auto; }
-            .timeline-wrapper { height: 600px; }
-            .event-item.left { left: 2%; }
-            .event-item.right { right: 2%; }
-            .color-palette {
-                gap: 10px;
-                flex-wrap: wrap;
+            .date-row {
+                gap: 8px;
+            }
+            .divider {
+                margin: 25px auto;
+            }
+            .timeline-wrapper {
+                height: 550px;
+            }
+            .event-item.left {
+                left: 2%;
+            }
+            .event-item.right {
+                right: 2%;
+            }
+            .event-item {
+                width: 100px;
             }
             .color-item {
                 width: 45px;
                 height: 45px;
             }
             .rsvp-form {
-                padding: 25px 20px;
+                padding: 25px 15px;
             }
         }
     </style>
@@ -635,7 +681,7 @@
         </div>
     </div>
 
-    <!-- 2. ПРИГЛАШЕНИЕ И ТАЙМЕР (светло-бежевый) -->
+    <!-- 2. ПРИГЛАШЕНИЕ И ТАЙМЕР (салатовый) -->
     <section class="invitation-details">
         <div class="container">
             <h2 class="section-title fade-up">Приглашение</h2>
@@ -650,7 +696,9 @@
                         <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div class="weekend">Сб</div><div class="weekend">Вс</div>
                         <div></div><div>1</div><div>2</div><div>3</div><div>4</div><div class="weekend">5</div><div class="weekend">6</div>
                         <div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div class="weekend">12</div><div class="weekend">13</div>
-                        <div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div class="selected-day">19</div><div class="weekend">20</div>
+                        <div>14</div><div>15</div><div>16</div><div>17</div><div>18</div>
+                        <div class="selected-day"><span>19</span></div>
+                        <div class="weekend">20</div>
                         <div>21</div><div>22</div><div>23</div><div>24</div><div>25</div><div class="weekend">26</div><div class="weekend">27</div>
                         <div>28</div><div>29</div><div>30</div>
                     </div>
@@ -668,7 +716,7 @@
         </div>
     </section>
 
-    <!-- 3. ПЛАН ДНЯ (салатовый) -->
+    <!-- 3. ПЛАН ДНЯ (белый) -->
     <section class="timing-section">
         <div class="timing-container">
             <h2 class="timing-title fade-up">План дня</h2>
@@ -700,7 +748,7 @@
         </div>
     </section>
 
-    <!-- 4. МЕСТО ПРОВЕДЕНИЯ (светло-бежевый) -->
+    <!-- 4. МЕСТО ПРОВЕДЕНИЯ (салатовый) -->
     <section class="location-section">
         <div class="container">
             <h2 class="location-title fade-up">Место проведения</h2>
@@ -723,7 +771,7 @@
         </div>
     </section>
 
-    <!-- 5. ДРЕСС-КОД (салатовый) -->
+    <!-- 5. ДРЕСС-КОД (белый) -->
     <section class="dresscode-section">
         <div class="container">
             <h2 class="dresscode-title fade-up">Дресс-код</h2>
@@ -743,7 +791,7 @@
         </div>
     </section>
 
-    <!-- 6. RSVP АНКЕТА (светло-бежевый) -->
+    <!-- 6. RSVP АНКЕТА (салатовый) -->
     <section class="rsvp-section">
         <div class="container">
             <h2 class="rsvp-title fade-up">Анкета гостя</h2>
@@ -794,25 +842,18 @@
 
     <script>
         (function() {
-            // Анимация первой секции
             window.addEventListener('load', () => {
-                const content = document.getElementById('mainContent');
-                setTimeout(() => {
-                    content.classList.add('visible');
-                }, 500);
+                document.getElementById('mainContent').classList.add('visible');
             });
 
-            // Таймер обратного отсчёта
+            // Таймер
             function updateCountdown() {
-                const targetDate = new Date(2026, 8, 19, 0, 0, 0); // 19 сентября 2026
+                const targetDate = new Date(2026, 8, 19, 0, 0, 0);
                 const now = new Date();
                 const diff = targetDate - now;
 
                 if (diff <= 0) {
-                    document.getElementById('days').textContent = '00';
-                    document.getElementById('hours').textContent = '00';
-                    document.getElementById('minutes').textContent = '00';
-                    document.getElementById('seconds').textContent = '00';
+                    ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).textContent = '00');
                     return;
                 }
 
@@ -830,7 +871,7 @@
             updateCountdown();
             setInterval(updateCountdown, 1000);
 
-            // Intersection Observer для анимации появления текста (fade-up)
+            // Intersection Observer для fade-up
             const fadeElements = document.querySelectorAll('.fade-up');
             const fadeObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
@@ -839,21 +880,23 @@
                         fadeObserver.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.2, rootMargin: '0px 0px -20px 0px' });
+            }, { threshold: 0.15, rootMargin: '0px 0px -10px 0px' });
 
             fadeElements.forEach(el => fadeObserver.observe(el));
 
-            // Анимация линии и событий в плане дня
+            // Анимация линии и событий
             const timelinePath = document.getElementById('timeline-path');
-            const observerForLine = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        timelinePath.classList.add('animate-line');
-                        observerForLine.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.3 });
-            if (timelinePath) observerForLine.observe(timelinePath);
+            if (timelinePath) {
+                const lineObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            timelinePath.classList.add('animate-line');
+                            lineObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.3 });
+                lineObserver.observe(timelinePath);
+            }
 
             const eventItems = document.querySelectorAll('.event-item');
             const eventObserver = new IntersectionObserver((entries) => {
@@ -863,33 +906,23 @@
                         eventObserver.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.4, rootMargin: '0px 0px -30px 0px' });
-
+            }, { threshold: 0.4 });
             eventItems.forEach(item => eventObserver.observe(item));
 
-            // Fallback для старых браузеров
+            // Fallback
             if (!window.IntersectionObserver) {
                 fadeElements.forEach(el => el.classList.add('visible'));
                 eventItems.forEach(item => item.classList.add('visible'));
                 if (timelinePath) timelinePath.classList.add('animate-line');
             }
 
-            // Обработка отправки формы RSVP
+            // RSVP форма
             const form = document.getElementById('rsvp-form');
             const msgDiv = document.getElementById('form-message');
-
             form.addEventListener('submit', (e) => {
                 e.preventDefault();
-                
                 const nameInput = document.getElementById('name');
-                const attendanceRadios = document.getElementsByName('attendance');
-                let attendanceSelected = false;
-                for (let radio of attendanceRadios) {
-                    if (radio.checked) {
-                        attendanceSelected = true;
-                        break;
-                    }
-                }
+                const attendance = document.querySelector('input[name="attendance"]:checked');
 
                 if (!nameInput.value.trim()) {
                     msgDiv.style.display = 'block';
@@ -897,8 +930,7 @@
                     msgDiv.textContent = 'Пожалуйста, укажите ваше имя.';
                     return;
                 }
-
-                if (!attendanceSelected) {
+                if (!attendance) {
                     msgDiv.style.display = 'block';
                     msgDiv.style.color = '#8b0000';
                     msgDiv.textContent = 'Пожалуйста, укажите, сможете ли вы присутствовать.';
